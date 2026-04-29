@@ -51,15 +51,57 @@ Tutti i workflow di manutenzione girano **ogni lunedì** (primo giorno della set
 
 Quando un workflow trova qualcosa, apre automaticamente una **Issue** etichettata: controllate la [lista Issue aperte](https://github.com/SviluppoItaliaDigitale/sito-pc-genzano/issues) e chiudetela citando il commit di fix.
 
+## Comandi tascabili
+
+### Foto utente
+
+```bash
+# Applica fascia blu istituzionale a una foto fornita (output WebP 1200px ≤200KB)
+bash scripts/applica-fascia-foto.sh /path/foto.jpg nome-output
+
+# Scarica foto da Wikipedia (con licenza libera) + fascia blu auto
+bash scripts/foto-da-wikipedia.sh "Titolo Pagina Wikipedia" slug-articolo
+# Idem da NASA / USGS / NOAA — vedi README.md
+```
+
+### Cover col titolo (banner articolo)
+
+```bash
+# Genera cover tipografica per articoli con image:""
+python3 scripts/auto-cover-mancanti.py
+```
+
+### Audit e fix grammaticale
+
+```bash
+# Cerca errori (apostrofi finti, accenti mancanti, refusi italiani)
+python3 scripts/audit-grammatica-italiana.py
+
+# Applica fix automatici sicuri
+python3 scripts/fix-grammatica-italiana.py --apply
+```
+
+### Bozze social
+
+```bash
+# UN articolo
+bash scripts/genera-social.sh content/comunicazioni/<file>.md
+
+# TUTTI gli articoli pubblicati senza bozze
+bash scripts/genera-social.sh --all
+```
+
 ## Flussi operativi
 
 ### Pubblicare un articolo nuovo
 
 1. Apri [MANUALE-SITO.md](https://github.com/SviluppoItaliaDigitale/sito-pc-genzano/blob/main/MANUALE-SITO.md) (procedura completa).
 2. Slug: `AAAA-MM-GG-titolo-breve`. File: `content/comunicazioni/<slug>.md`.
-3. Foto utente nel corpo come `{{< foto >}}`, fascia blu via `scripts/applica-fascia-foto.sh`.
-4. Lascia `image: ""` o lancia `python3 scripts/auto-cover-mancanti.py` per generare la cover col titolo.
-5. Push: deploy + bozze social automatiche entro 5–10 min.
+3. Frontmatter: `image: ""` (la cover col titolo si genera dopo).
+4. Foto utente nel corpo come `{{< foto >}}`, fascia blu via `scripts/applica-fascia-foto.sh`. Mai nel campo `image:`.
+5. Lancia `python3 scripts/auto-cover-mancanti.py` per generare la cover tipografica col titolo grande e popolare automaticamente `image:`.
+6. (Opzionale) audit grammaticale: `python3 scripts/audit-grammatica-italiana.py` → se findings, lancia `--apply`.
+7. Push: deploy + bozze social automatiche entro 5–10 min.
 
 ### Pubblicare da mobile (senza PC)
 
