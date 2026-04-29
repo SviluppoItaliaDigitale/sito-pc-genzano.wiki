@@ -58,11 +58,34 @@ Quando un workflow trova qualcosa, apre automaticamente una **Issue** etichettat
 ```bash
 # Applica fascia blu istituzionale a una foto fornita (output WebP 1200px ≤200KB)
 bash scripts/applica-fascia-foto.sh /path/foto.jpg nome-output
-
-# Scarica foto da Wikipedia (con licenza libera) + fascia blu auto
-bash scripts/foto-da-wikipedia.sh "Titolo Pagina Wikipedia" slug-articolo
-# Idem da NASA / USGS / NOAA — vedi README.md
 ```
+
+### Scaricare foto dalle 7 fonti supportate
+
+| Fonte | API key | Adatto a |
+|---|---|---|
+| **Wikipedia** | no | Eventi storici, personaggi, organizzazioni |
+| **NASA** | no | Fenomeni globali da satellite (uragani, eruzioni) |
+| **USGS** | no | ShakeMap di terremoti specifici (eventid) |
+| **NOAA** | no | Uragani, NHC tracks, foto storiche meteo |
+| **Pexels** | sì (gratis) | Foto stock atmosfera, persone, attività |
+| **Pixabay** | sì (gratis) | Foto alta qualità, illustrazioni, oggetti |
+| **Unsplash** | sì (gratis) | Foto stock di alta qualità artistica |
+
+```bash
+bash scripts/foto-da-wikipedia.sh "Titolo Pagina"     slug-articolo
+bash scripts/foto-da-nasa.sh      "search query"      slug-articolo
+bash scripts/foto-da-usgs.sh      shakemap eventid    slug-articolo
+bash scripts/foto-da-noaa.sh      "URL noaa.gov"      "Descrizione" slug
+bash scripts/foto-da-pexels.sh    "search query"      slug-articolo
+bash scripts/foto-da-pixabay.sh   "search query"      slug-articolo
+bash scripts/foto-da-unsplash.sh  "search query"      slug-articolo
+```
+
+**API keys** (configurate in `~/.bashrc` localmente + GitHub Secrets per CI):
+- `PEXELS_API_KEY` (https://www.pexels.com/api/)
+- `PIXABAY_API_KEY` (https://pixabay.com/api/docs/)
+- `UNSPLASH_ACCESS_KEY` (https://unsplash.com/developers)
 
 ### Cover col titolo (banner articolo)
 
