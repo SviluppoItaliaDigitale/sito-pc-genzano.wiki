@@ -25,11 +25,37 @@ Il progetto ha alcune regole non negoziabili che è bene avere a portata di vist
 
 - **Banner articoli** = sempre **cover tipografica con titolo grande** (gradiente blu + badge categoria + titolo articolo + fascia istituzionale). Generata da `scripts/auto-cover-mancanti.py`. Mai vuota in produzione, mai una foto utente.
 - **Foto fornite dall'utente** = sempre nel **corpo dell'articolo** come `{{< foto >}}` (mai nel campo `image:` del frontmatter). ≥4 foto → galleria nel corpo. Sui social diventano automaticamente carosello Instagram.
+- **Marker `# TODO-foto-*` BANDITO** (CLAUDE.md punto 9): per inserire foto da fonti ufficiali nel corpo articolo si usa l'agent `pc-image-fixer` (WebFetch + curl + applica-fascia + shortcode `{{< foto >}}`). Mai marker.
 - **NUE 112** è l'unico numero di emergenza nel Lazio: 115/118/1515 non vanno mai citati come numeri da chiamare al cittadino.
 - **15° C.O.I.** della Provincia di Roma (non 14°) è il riferimento del Gruppo.
 - **Formato data nel frontmatter**: sempre `AAAA-MM-GG`. Mai con timezone.
 
 Specifiche complete in [CLAUDE.md](https://github.com/SviluppoItaliaDigitale/sito-pc-genzano/blob/main/CLAUDE.md) e nelle 8 regole `.claude/rules/`.
+
+## Kit Calamità per categorie vulnerabili (maggio 2026)
+
+Iniziativa autonoma del Gruppo: **12 kit operativi A4 stampabili** per assistere persone particolarmente vulnerabili durante una calamità.
+
+**Hub centrale**: https://www.protezionecivilegenzano.it/formazione/kit-calamita/
+
+| Kit | Standard adottati |
+|---|---|
+| 👧 Bambini 3-14 anni | NCTSN PFA Children + IFRC + WHO/UNHCR + Sphere 2018 |
+| 👶 Neonati 0-3 anni | IFE Core Group v3.0 + WHO Code latte materno |
+| 👴 Anziani in casa | HelpAge International + WHO mhGAP + SIGG/AIP |
+| 🤝 Caregiver familiari | L. 205/2017 + Carta Eurocarers 2014 + WHO Self-care 2022 |
+| 🏥 Strutture sanitarie / RSA | Min. Salute + AGENAS + WHO Hospital Safety Index |
+| ♿ Disabilità adulti | CRPD ONU art. 11 + L. 18/2009 + WHO Disability 2013 |
+| 🩺 Terapie salvavita | WHO Health Cluster + Sphere § Essential health + ARERA 295/2018 |
+| 🤰 Gravidanza e neomamme | MISP IAWG 2018 + WHO Pregnancy + UNFPA |
+| 🏚️ Senza fissa dimora | FEANTSA ETHOS + FIO.PSD + Min. Lavoro 2015 + Housing First |
+| 🌐 Italiano L2 / stranieri | UNHCR CwC 2020 + IOM CCCM + Sphere § Communication |
+| 🐕 Animali domestici | D.Lgs. 1/2018 art. 12 + L. 281/1991 + WSAVA |
+| 🟢 Volontari PC (auto-cura) | IFRC Caring 2015 + NCTSN STS + WHO mhGAP + ProQOL-5 |
+
+Materiali **rilasciati gratuitamente**, liberi e riutilizzabili da altri Comuni/Gruppi PC. Citazione del Gruppo molto gradita ma non obbligatoria.
+
+Specifiche complete: [`manuale/parte-20-kit-calamita-categorie-vulnerabili.md`](https://github.com/SviluppoItaliaDigitale/sito-pc-genzano/blob/main/manuale/parte-20-kit-calamita-categorie-vulnerabili.md).
 
 ## Automazioni attive
 
