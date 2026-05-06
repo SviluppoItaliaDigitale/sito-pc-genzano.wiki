@@ -27,7 +27,7 @@ Il progetto ha alcune regole non negoziabili che è bene avere a portata di vist
 - **Foto fornite dall'utente** = sempre nel **corpo dell'articolo** come `{{< foto >}}` (mai nel campo `image:` del frontmatter). ≥4 foto → galleria nel corpo. Sui social diventano automaticamente carosello Instagram.
 - **Marker `# TODO-foto-*` BANDITO** (CLAUDE.md punto 9): per inserire foto da fonti ufficiali nel corpo articolo si usa l'agent `pc-image-fixer` (WebFetch + curl + applica-fascia + shortcode `{{< foto >}}`). Mai marker.
 - **NUE 112** è l'unico numero di emergenza nel Lazio: 115/118/1515 non vanno mai citati come numeri da chiamare al cittadino.
-- **15° C.O.I.** della Provincia di Roma (non 14°) è il riferimento del Gruppo.
+- **14° C.O.I.** della Provincia di Roma (non 15°) è il riferimento del Gruppo.
 - **Formato data nel frontmatter**: sempre `AAAA-MM-GG`. Mai con timezone.
 
 Specifiche complete in [CLAUDE.md](https://github.com/SviluppoItaliaDigitale/sito-pc-genzano/blob/main/CLAUDE.md) e nelle 8 regole `.claude/rules/`.
