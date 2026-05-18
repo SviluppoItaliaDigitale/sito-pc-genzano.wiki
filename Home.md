@@ -12,12 +12,17 @@ Ogni push sul branch `main` pubblica automaticamente su entrambi gli ambienti in
 
 ## Manuali di riferimento (nel repo)
 
-Questi quattro documenti sono la fonte di verità. Il Wiki rimanda sempre a loro, non li duplica.
+Questi documenti sono la fonte di verità. Il Wiki rimanda sempre a loro, non li duplica.
 
-- **[CLAUDE.md](https://github.com/SviluppoItaliaDigitale/sito-pc-genzano/blob/main/CLAUDE.md)** — istruzioni complete per l'AI e chi lavora sul codice.
-- **[MANUALE-SITO.md](https://github.com/SviluppoItaliaDigitale/sito-pc-genzano/blob/main/MANUALE-SITO.md)** — manuale operativo redattori: procedura articoli, regole AGID, specifiche immagini, checklist pre-pubblicazione, automazioni.
+- **[CLAUDE.md](https://github.com/SviluppoItaliaDigitale/sito-pc-genzano/blob/main/CLAUDE.md)** — istruzioni complete per l'AI e chi lavora sul codice. Include la tabella dei **15 agent custom `pc-*`** e la politica di invocazione delle **~100 skill globali** col tool `Skill`.
+- **[AGENTS.md](https://github.com/SviluppoItaliaDigitale/sito-pc-genzano/blob/main/AGENTS.md)** — versione "OpenAI-native" delle stesse regole: per ChatGPT/Codex/Custom GPT.
+- **[MANUALE-SITO.md](https://github.com/SviluppoItaliaDigitale/sito-pc-genzano/blob/main/MANUALE-SITO.md)** — manuale operativo redattori: procedura articoli, regole AGID, specifiche immagini, checklist pre-pubblicazione, automazioni. Split per Parti in `manuale/parte-NN-*.md`.
 - **[MANUALE-MOBILE.md](https://github.com/SviluppoItaliaDigitale/sito-pc-genzano/blob/main/MANUALE-MOBILE.md)** — workflow mobile-first: pubblicare articoli, attivare emergenza, gestire allerta, pubblicare sui social usando solo app Claude Android + GitHub web mobile. Niente PC.
 - **[PIANO-EDITORIALE.md](https://github.com/SviluppoItaliaDigitale/sito-pc-genzano/blob/main/PIANO-EDITORIALE.md)** — fonti ufficiali da monitorare e calendario redazionale.
+
+## Pagine di questo Wiki
+
+- **[Skill globali e agent](Skill-globali-e-agent)** — l'ecosistema di sub-agent (15 `pc-*` custom + ~100 skill globali) e la politica obbligata di invocazione codificata il 18 maggio 2026.
 
 ## Regole permanenti chiave
 
