@@ -14,7 +14,7 @@ Ogni push sul branch `main` pubblica automaticamente su entrambi gli ambienti in
 
 Questi documenti sono la fonte di verità. Il Wiki rimanda sempre a loro, non li duplica.
 
-- **[CLAUDE.md](https://github.com/SviluppoItaliaDigitale/sito-pc-genzano/blob/main/CLAUDE.md)** — istruzioni complete per l'AI e chi lavora sul codice. Include la tabella dei **15 agent custom `pc-*`** e la politica di invocazione delle **~100 skill globali** col tool `Skill`.
+- **[CLAUDE.md](https://github.com/SviluppoItaliaDigitale/sito-pc-genzano/blob/main/CLAUDE.md)** — istruzioni complete per l'AI e chi lavora sul codice. Include la tabella dei **16 agent custom `pc-*`** e la politica di invocazione delle **~100 skill globali** col tool `Skill`.
 - **[AGENTS.md](https://github.com/SviluppoItaliaDigitale/sito-pc-genzano/blob/main/AGENTS.md)** — versione "OpenAI-native" delle stesse regole: per ChatGPT/Codex/Custom GPT.
 - **[MANUALE-SITO.md](https://github.com/SviluppoItaliaDigitale/sito-pc-genzano/blob/main/MANUALE-SITO.md)** — manuale operativo redattori: procedura articoli, regole AGID, specifiche immagini, checklist pre-pubblicazione, automazioni. Split per Parti in `manuale/parte-NN-*.md`.
 - **[MANUALE-MOBILE.md](https://github.com/SviluppoItaliaDigitale/sito-pc-genzano/blob/main/MANUALE-MOBILE.md)** — workflow mobile-first: pubblicare articoli, attivare emergenza, gestire allerta, pubblicare sui social usando solo app Claude Android + GitHub web mobile. Niente PC.
@@ -22,7 +22,16 @@ Questi documenti sono la fonte di verità. Il Wiki rimanda sempre a loro, non li
 
 ## Pagine di questo Wiki
 
-- **[Skill globali e agent](Skill-globali-e-agent)** — l'ecosistema di sub-agent (15 `pc-*` custom + ~100 skill globali) e la politica obbligata di invocazione codificata il 18 maggio 2026.
+- **[Skill globali e agent](Skill-globali-e-agent)** — l'ecosistema di sub-agent (16 `pc-*` custom + ~100 skill globali) e la politica obbligata di invocazione codificata il 18 maggio 2026.
+
+## Novità recenti del sito (giugno 2026)
+
+Il sito è cresciuto molto negli ultimi mesi. Le funzioni più recenti (ognuna documentata nel repo):
+
+- **Comunicazione di emergenza accessibile e interoperabile** — feed **CAP 1.2** `/allerta-cap.xml` (allerta leggibile da app/bot), **tabelle di comunicazione CAA** `/tabelle-comunicazione/` (pittogrammi da indicare per chi non parla), **Piano familiare offline** e **Facile da leggere** in inglese/esperanto/rumeno/arabo. Vedi [`manuale/parte-40`](https://github.com/SviluppoItaliaDigitale/sito-pc-genzano/blob/main/manuale/parte-40-comunicazione-emergenza-accessibile.md).
+- **Dossier interattivi** `/dossier/` (racconti visivi scrollytelling) — [`manuale/parte-39`](https://github.com/SviluppoItaliaDigitale/sito-pc-genzano/blob/main/manuale/parte-39-dossier-interattivi.md).
+- **Manuale di Protezione Civile** `/manuale/` (opera accademica online + PDF), **Cruscotto del territorio** `/cruscotto/` (dati live INGV/meteo/radar/satellite), **Laboratorio meteo** `/laboratorio-meteo/` (grafici climatici) — Parti 35–37.
+- **news-sitemap Google News** `/news-sitemap.xml` per l'indicizzazione rapida delle notizie.
 
 ## Regole permanenti chiave
 
@@ -69,16 +78,16 @@ Tutti i workflow di manutenzione girano **ogni lunedì** (primo giorno della set
 | Orario | Workflow | Scopo |
 |---|---|---|
 | Ogni push | `deploy.yml` | Build Hugo + deploy Aruba (FTP) + GitHub Pages |
-| Orario (min 12) | `check-allerta.yml` | Aggiorna `data/allerta.json` da bollettino DPC |
+| Ogni ~5 min (cron-job.org, fail-safe orario min 17) | `check-allerta.yml` | Aggiorna `data/allerta.json` dai bollettini della **Regione Lazio** con tre script in pipeline: criticità idrogeologica/idraulica, avvisi meteo avversi (vento/neve/calore/gelate/mareggiate), rischio incendi AIB Zona 9. Latenza ~15 sec al cambio livello. |
 | Giornaliero 06:00 UTC | `pubblica-programmata.yml` | Pubblica articoli con data futura |
-| Post-deploy | `lighthouse-audit.yml` | Audit performance/accessibilità/SEO |
+| 2×/giorno (cron) | `lighthouse-audit.yml` | Audit performance/accessibilità/SEO su URL live |
 | Post-deploy | `smoke-test-post-deploy.yml` | Smoke test live: 200 OK, marker, header sicurezza |
 | Lun 06:00 UTC | `aggiorna-manuale.yml` | Hash fonti AGID/Designers Italia → issue se cambiano |
 | Lun 06:00 UTC | `update-bootstrap-italia.yml` | Aggiornamenti Bootstrap Italia |
-| Lun 09:00 UTC | `audit-sito.yml` | **Audit completo (40 sezioni)**: contenuti, codice/template, governance, link normativi, **audit grammaticale italiano** (apostrofi finti, accenti mancanti, refusi). Storia merge: fonde `coerenza-docs.yml` + `check-normativa-links.yml` (26 apr 2026), sezione 40 grammaticale aggiunta (29 apr 2026). |
+| Ogni 6 ore | `audit-sito.yml` | **Audit completo del sito**: contenuti, codice/template, governance docs, link normativi, coerenza dati. Apre/aggiorna **1 sola issue in-place**. Fonde gli ex `coerenza-docs.yml` + `check-normativa-links.yml`. |
 | Lun 10:00 UTC | `check-links-sito.yml` | Crawl completo via lychee: tutti i link interni+esterni |
-| Push articolo (`paths: content/comunicazioni/**.md` + `.claude/rules/**.md`) | `genera-social-bozze.yml` | Genera bozze X/Facebook/Instagram/Telegram via Gemini API gratuita + immagini Instagram (post 1080×1080, carosello, story 1080×1920) in `social-bozze/<slug>/` + `static/images-social/`. |
-| Push con `paths: content/comunicazioni/**` o script foto | `scarica-foto-automatica.yml` | Scarica foto da Wikipedia/NASA/USGS/NOAA per articoli con marker `# TODO-foto-*`, applica fascia blu istituzionale, popola `image:` + credit. Plus: cover tipografica auto per articoli con `image:""` via `auto-cover-mancanti.py`. |
+| Push articolo | `genera-social-bozze.yml` | Genera bozze X/Facebook/Instagram/Telegram via Gemini API gratuita + immagini social (**feed 4:5 1080×1350** post/carosello + **storia 9:16 1080×1920**, font Titillium Web) in `social-bozze/AAAA/MM/<slug>/`. |
+| Push `content/comunicazioni/**` | `scarica-foto-automatica.yml` | **Genera la cover tipografica col titolo** (banner blu) per gli articoli con `image:""` via `auto-cover-mancanti.py`, mai sovrascrive foto utente. ⚠️ Il vecchio step "scarica foto da marker `# TODO-foto-*`" è **deprecato e bandito** (CLAUDE.md punto 9): per foto da fonti ufficiali si usa l'agent `pc-image-fixer` con shortcode `{{< foto >}}` inline. |
 
 Quando un workflow trova qualcosa, apre automaticamente una **Issue** etichettata: controllate la [lista Issue aperte](https://github.com/SviluppoItaliaDigitale/sito-pc-genzano/issues) e chiudetela citando il commit di fix.
 
@@ -159,7 +168,7 @@ bash scripts/genera-social.sh --all
 
 ### Pubblicare da mobile (senza PC)
 
-Workflow completo in [MANUALE-MOBILE.md](https://github.com/SviluppoItaliaDigitale/sito-pc-genzano/blob/main/MANUALE-MOBILE.md): app Claude Android + GitHub web mobile. Marker `# TODO-foto-*` per scaricare foto durante CI quando la sandbox locale blocca i domini esterni.
+Workflow completo in [MANUALE-MOBILE.md](https://github.com/SviluppoItaliaDigitale/sito-pc-genzano/blob/main/MANUALE-MOBILE.md): app Claude Android + GitHub web mobile. La cover col titolo per un articolo con `image:""` viene generata automaticamente al deploy (`auto-cover-mancanti.py`), quindi da mobile basta pubblicare senza preoccuparsi del banner.
 
 ### Attivare modalità emergenza
 

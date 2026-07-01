@@ -6,7 +6,7 @@ Questa pagina descrive ad alto livello l'**ecosistema di sub-agent** che lavora 
 
 Quando lavori con **Claude Code** su questo repo hai a disposizione due famiglie di "aiutanti":
 
-1. **15 agent custom `pc-*`** in `.claude/agents/` — profili professionali virtuali con competenza editoriale del sito istituzionale di Protezione Civile di Genzano.
+1. **16 agent custom `pc-*`** in `.claude/agents/` — profili professionali virtuali con competenza editoriale del sito istituzionale di Protezione Civile di Genzano.
 2. **~100 skill globali** in `~/.claude/skills/` — pattern tecnici trasversali (accessibilità, SEO, audit del repo, ricerca, plan multi-step, sicurezza, ecc.) installate dopo il cleanup conservativo del 18 maggio 2026 (da 269 a 102).
 
 **Sono complementari, non alternativi**: spesso vanno invocati in sequenza. Esempio per la revisione di un articolo:
@@ -33,11 +33,11 @@ Codificata dopo la richiesta utente del 18 maggio 2026: *"fai in modo che queste
 Tutto vive nel repo (il wiki rimanda, non duplica):
 
 - **[CLAUDE.md § "Skill globali — invocazione obbligata"](https://github.com/SviluppoItaliaDigitale/sito-pc-genzano/blob/main/CLAUDE.md)** — politica + routing table delle skill primarie per i task frequenti del repo. Sempre in contesto a ogni sessione Claude Code.
-- **[manuale/parte-19-agenti-specializzati.md](https://github.com/SviluppoItaliaDigitale/sito-pc-genzano/blob/main/manuale/parte-19-agenti-specializzati.md)** — i 15 agent custom `pc-*` (system prompt, trigger naturali italiani, workflow combinati).
+- **[manuale/parte-19-agenti-specializzati.md](https://github.com/SviluppoItaliaDigitale/sito-pc-genzano/blob/main/manuale/parte-19-agenti-specializzati.md)** — i 16 agent custom `pc-*` (system prompt, trigger naturali italiani, workflow combinati).
 - **[manuale/parte-31-skill-globali-invocazione.md](https://github.com/SviluppoItaliaDigitale/sito-pc-genzano/blob/main/manuale/parte-31-skill-globali-invocazione.md)** — politica skill globali in versione lunga: differenza agent vs skill, routing per ~25 task pattern del repo con esempi, divieti, eccezioni (registro non-AGID).
 - **[AGENTS.md § 7.1](https://github.com/SviluppoItaliaDigitale/sito-pc-genzano/blob/main/AGENTS.md)** — versione "OpenAI-native": per ChatGPT/Codex il tool `Skill` non esiste, ma lo spirito vale (search-first, code-second).
 
-## I 15 agent custom (lista rapida)
+## I 16 agent custom (lista rapida)
 
 | Agent | Cosa fa (sintesi) |
 |---|---|
@@ -56,6 +56,7 @@ Tutto vive nel repo (il wiki rimanda, non duplica):
 | `pc-print-card-qa` | QA schede stampabili A4 (puzzle giocabili, struttura) |
 | `pc-site-auditor` | Audit whole-site read-only on-demand |
 | `pc-notebooklm-publisher` | Pipeline pubblicazione materiali Google NotebookLM |
+| `pc-correttore-bozze` | Caccia refusi/errori ortografici su articoli **e schede statiche HTML** (`static/formazione/`, `static/giochi/`) via `check-refusi.py` |
 
 ## Skill globali — routing rapido (top 20 per il repo)
 
